@@ -1,0 +1,4 @@
+{
+  "USE_FAKES": true,
+  "ENV": "local"
+}

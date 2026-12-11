@@ -55,10 +55,13 @@ Break-it result: a release built **without** the env file uses the default host.
 
 | Build | Size |
 |---|---|
-| `app-arm64-v8a-release.apk` | TODO MB |
-| `app-debug.apk` | TODO MB |
+| `app-arm64-v8a-release.apk` (split per ABI, obfuscated) | 16.0 MB |
+| `app-armeabi-v7a-release.apk` | 13.3 MB |
+| `app-x86_64-release.apk` | 17.4 MB |
+| `app-release.apk` (fat, all ABIs, no split) | 46.8 MB |
+| `app-debug.apk` | 152.3 MB |
 
-Release is much smaller: AOT-compiled, no debug/JIT tooling, split per ABI, minified.
+The arm64 release is ~9.5× smaller than debug. Debug ships the Dart VM with JIT, the kernel snapshot for hot reload, debugging and service-protocol support, unminified code, and all ABIs. Release is AOT-compiled machine code, tree-shaken (icons 1.6 MB → 2 KB), R8-minified, and with `--split-per-abi` holds only one CPU architecture. The fat `app-release.apk` (46.8 MB) shows the split alone saves about two thirds.
 
 **Without symbols** an obfuscated crash log shows only addresses and meaningless names, e.g. `#00 abs 000000000063a1c4 virt ... _kDartIsolateSnapshotInstructions+0x...`, with no file or line. With the archived symbols:
 
