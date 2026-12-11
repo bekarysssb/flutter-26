@@ -1,4 +1,4 @@
-package com.example.hello
+package kz.bekarys.users
 
 import io.flutter.embedding.android.FlutterActivity
 
