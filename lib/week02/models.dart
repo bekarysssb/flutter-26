@@ -7,7 +7,7 @@ class Author {
   String toString() => country == null ? name : '$name ($country)';
 }
 
-enum Genre{
+enum Genre {
   craft('Craft'),
   theory('Theory'),
   unknown('Unknown');
@@ -15,7 +15,7 @@ enum Genre{
   final String label;
   const Genre(this.label);
 
-  factory Genre.fromString(String? raw){
+  factory Genre.fromString(String? raw) {
     return Genre.values.firstWhere(
       (g) => g.name == raw,
       orElse: () => Genre.unknown,
@@ -23,7 +23,7 @@ enum Genre{
   }
 }
 
-class Book extends LibraryItem with Borrowable{
+class Book extends LibraryItem with Borrowable {
   final int pages;
   final Author author;
   final Genre genre;
@@ -36,17 +36,14 @@ class Book extends LibraryItem with Borrowable{
     required this.author,
     required this.genre,
     this.description,
-}) : super(title, year);
-  factory Book.fromJson(Map<String, dynamic> json){
+  }) : super(title, year);
+  factory Book.fromJson(Map<String, dynamic> json) {
     return Book(
       title: json['title'] as String,
       year: json['year'] as int,
       pages: json['pages'] as int? ?? 0,
-      author: Author(
-          json['author'] as String,
-          json['country'] as String?,),
-      genre: Genre.fromString(
-          json['genre'] as String?),
+      author: Author(json['author'] as String, json['country'] as String?),
+      genre: Genre.fromString(json['genre'] as String?),
       description: json['description'] as String?,
     );
   }
@@ -60,7 +57,7 @@ class Book extends LibraryItem with Borrowable{
     Author? author,
     Genre? genre,
     String? description,
-}){
+  }) {
     return Book(
       title: title ?? this.title,
       year: year ?? this.year,
@@ -77,7 +74,7 @@ class Book extends LibraryItem with Borrowable{
   String describe() => '$title ($year) - ${author.name}';
 }
 
-abstract class LibraryItem{
+abstract class LibraryItem {
   final String title;
   final int year;
 
@@ -88,20 +85,20 @@ abstract class LibraryItem{
   bool get isOld => year < 2000;
 }
 
-class Magazine extends LibraryItem{
+class Magazine extends LibraryItem {
   final int issue;
 
-  const Magazine(String title, int year, this.issue) : super(title, year);
+  const Magazine(super.title, super.year, this.issue);
 
   @override
   String describe() => '$title, issue $issue ($year) ';
 }
 
-mixin Borrowable on LibraryItem{
+mixin Borrowable on LibraryItem {
   String borrowLabel() => 'Borrow "$title"';
 }
 
-class Ghost implements LibraryItem{
+class Ghost implements LibraryItem {
   @override
   final String title;
   @override
@@ -115,4 +112,3 @@ class Ghost implements LibraryItem{
   @override
   bool get isOld => year < 2000;
 }
-

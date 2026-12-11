@@ -9,9 +9,7 @@ class MyApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => MaterialApp(
-    theme: ThemeData(
-      colorScheme: ColorScheme.fromSeed(seedColor: Colors.teal),
-    ),
+    theme: ThemeData(colorScheme: ColorScheme.fromSeed(seedColor: Colors.teal)),
     home: const SignUpScreen(),
   );
 }
@@ -60,9 +58,8 @@ class _SignUpScreenState extends State<SignUpScreen> {
 
   void _submit() {
     if (_formKey.currentState!.validate()) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Account created')),
-      );
+      ScaffoldMessenger.of(context)
+          .showSnackBar(const SnackBar(content: Text('Account created')));
       setState(() => _done = true);
     }
   }
@@ -111,10 +108,7 @@ class _SignUpScreenState extends State<SignUpScreen> {
           group: _group ?? '',
           birth: _birthText.text,
         ),
-        TextButton(
-          onPressed: _startOver,
-          child: const Text('Start over'),
-        ),
+        TextButton(onPressed: _startOver, child: const Text('Start over')),
       ],
     ),
   );
@@ -135,7 +129,7 @@ class _SignUpScreenState extends State<SignUpScreen> {
             onFieldSubmitted: (_) => _emailFocus.requestFocus(),
             onTapOutside: _unfocus,
             validator: (v) =>
-            (v ?? '').trim().length < 2 ? 'Name is too short' : null,
+                (v ?? '').trim().length < 2 ? 'Name is too short' : null,
           ),
           TextFormField(
             controller: _email,
@@ -167,13 +161,12 @@ class _SignUpScreenState extends State<SignUpScreen> {
             onChanged: (v) => setState(() => _pwLen = v.length),
             onTapOutside: _unfocus,
             validator: (v) =>
-            (v ?? '').length < 8 ? 'Password is too short' : null,
+                (v ?? '').length < 8 ? 'Password is too short' : null,
           ),
           Text('$_pwLen of 8'),
           TextFormField(
             controller: _confirm,
-            decoration:
-            const InputDecoration(labelText: 'Confirm password'),
+            decoration: const InputDecoration(labelText: 'Confirm password'),
             obscureText: true,
             textInputAction: TextInputAction.done,
             onFieldSubmitted: (_) {
@@ -181,7 +174,7 @@ class _SignUpScreenState extends State<SignUpScreen> {
             },
             onTapOutside: _unfocus,
             validator: (v) =>
-            (v ?? '') != _password.text ? 'Passwords do not match' : null,
+                (v ?? '') != _password.text ? 'Passwords do not match' : null,
           ),
           DropdownButtonFormField<String>(
             initialValue: _group,

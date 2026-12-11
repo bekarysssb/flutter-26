@@ -26,8 +26,8 @@ class EventCard extends StatelessWidget {
     final badge = event.isFull
         ? 'FULL'
         : event.free <= 5
-            ? '${event.free} left'
-            : null;
+        ? '${event.free} left'
+        : null;
 
     return Card(
       child: InkWell(
@@ -46,11 +46,7 @@ class EventCard extends StatelessWidget {
                     child: Icon(event.category.icon),
                   ),
                   if (badge != null)
-                    Positioned(
-                      top: -8,
-                      right: -12,
-                      child: _Badge(text: badge),
-                    ),
+                    Positioned(top: -8, right: -12, child: _Badge(text: badge)),
                 ],
               ),
               const SizedBox(width: 20),

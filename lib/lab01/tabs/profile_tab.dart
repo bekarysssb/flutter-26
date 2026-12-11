@@ -96,8 +96,9 @@ class _ProfileTabState extends State<ProfileTab> {
                 textInputAction: TextInputAction.done,
                 onFieldSubmitted: (_) => _commit(),
                 onTapOutside: dismissKeyboard,
-                validator: (v) =>
-                    (v ?? '').trim().length < 2 ? 'At least 2 characters' : null,
+                validator: (v) => (v ?? '').trim().length < 2
+                    ? 'At least 2 characters'
+                    : null,
               ),
               TextFormField(
                 controller: _group,

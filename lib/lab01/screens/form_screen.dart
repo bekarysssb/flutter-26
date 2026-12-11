@@ -132,7 +132,13 @@ class _FormScreenState extends State<FormScreen> {
     final date = _date;
     final time = _time;
     if (!_isNew || date == null || time == null) return null;
-    final when = DateTime(date.year, date.month, date.day, time.hour, time.minute);
+    final when = DateTime(
+      date.year,
+      date.month,
+      date.day,
+      time.hour,
+      time.minute,
+    );
     return when.isAfter(DateTime.now()) ? null : 'Must be in the future';
   }
 
@@ -191,7 +197,13 @@ class _FormScreenState extends State<FormScreen> {
         id: _base.id,
         title: _title.text.trim(),
         category: category,
-        starts: DateTime(date.year, date.month, date.day, time.hour, time.minute),
+        starts: DateTime(
+          date.year,
+          date.month,
+          date.day,
+          time.hour,
+          time.minute,
+        ),
         location: _place.text.trim(),
         // validated above, so this parse cannot fail
         capacity: int.parse(_capacity.text.trim()),
@@ -232,7 +244,7 @@ class _FormScreenState extends State<FormScreen> {
       onPopInvokedWithResult: (didPop, result) async {
         if (didPop) return;
         final discard = await _confirmDiscard();
-        if (!mounted) return;
+        if (!context.mounted) return;
         if (discard) Navigator.of(context).pop();
       },
       child: Scaffold(
@@ -286,7 +298,9 @@ class _FormScreenState extends State<FormScreen> {
                   decoration: InputDecoration(
                     labelText: _online ? 'Link' : 'Place',
                   ),
-                  keyboardType: _online ? TextInputType.url : TextInputType.text,
+                  keyboardType: _online
+                      ? TextInputType.url
+                      : TextInputType.text,
                   textInputAction: TextInputAction.next,
                   onFieldSubmitted: (_) => _capacityFocus.requestFocus(),
                   onTapOutside: dismissKeyboard,

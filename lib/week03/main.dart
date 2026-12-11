@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+
 import 'info_row.dart';
 import 'data.dart';
 import 'profile_header.dart';

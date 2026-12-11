@@ -11,11 +11,7 @@ import 'tabs/profile_tab.dart';
 const _titles = ['Campus events', 'Favourites', 'Profile'];
 
 class Shell extends StatefulWidget {
-  const Shell({
-    super.key,
-    required this.themeMode,
-    required this.onThemeMode,
-  });
+  const Shell({super.key, required this.themeMode, required this.onThemeMode});
 
   final ThemeMode themeMode;
   final ValueChanged<ThemeMode> onThemeMode;
@@ -34,18 +30,18 @@ class _ShellState extends State<Shell> {
   void _goTo(int index) => setState(() => _tab = index);
 
   void _replace(CampusEvent updated) => setState(
-        () => _events = [
-          for (final e in _events)
-            if (e.id == updated.id) updated else e,
-        ],
-      );
+    () => _events = [
+      for (final e in _events)
+        if (e.id == updated.id) updated else e,
+    ],
+  );
 
   void _delete(CampusEvent gone) => setState(
-        () => _events = [
-          for (final e in _events)
-            if (e.id != gone.id) e,
-        ],
-      );
+    () => _events = [
+      for (final e in _events)
+        if (e.id != gone.id) e,
+    ],
+  );
 
   void _toggleFavourite(CampusEvent e) =>
       _replace(e.copyWith(favourite: !e.favourite));
@@ -67,10 +63,8 @@ class _ShellState extends State<Shell> {
 
   /// R27: await, check null, check mounted, then setState.
   Future<void> _openForm() async {
-    final created = await Navigator.of(context).pushNamed<CampusEvent>(
-      Routes.form,
-      arguments: const FormArgs(),
-    );
+    final created = await Navigator.of(context)
+        .pushNamed<CampusEvent>(Routes.form, arguments: const FormArgs());
     if (created == null) return;
     if (!mounted) return;
     setState(() => _events = [..._events, created]);
@@ -100,7 +94,9 @@ class _ShellState extends State<Shell> {
       context: context,
       builder: (ctx) => AlertDialog(
         title: const Text('Reset data?'),
-        content: const Text('Events return to the seed, the profile is cleared.'),
+        content: const Text(
+          'Events return to the seed, the profile is cleared.',
+        ),
         actions: [
           TextButton(
             onPressed: () => Navigator.of(ctx).pop(false),
@@ -182,7 +178,10 @@ class _ShellState extends State<Shell> {
         onDestinationSelected: _goTo,
         destinations: const [
           NavigationDestination(icon: Icon(Icons.event), label: 'Events'),
-          NavigationDestination(icon: Icon(Icons.favorite), label: 'Favourites'),
+          NavigationDestination(
+            icon: Icon(Icons.favorite),
+            label: 'Favourites',
+          ),
           NavigationDestination(icon: Icon(Icons.person), label: 'Profile'),
         ],
       ),

@@ -11,7 +11,8 @@ class User {
     id: (json['id'] as num).toInt(),
     name: json['name'] as String,
     email: json['email'] as String,
-    company: (json['company'] as Map<String, dynamic>?)?['name'] as String? ?? '',
+    company:
+        (json['company'] as Map<String, dynamic>?)?['name'] as String? ?? '',
   );
 
   final int id;

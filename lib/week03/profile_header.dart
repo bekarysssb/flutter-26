@@ -17,10 +17,7 @@ class ProfileHeader extends StatelessWidget {
         const Icon(Icons.account_circle, size: 120),
         Padding(
           padding: const EdgeInsets.only(top: 16),
-          child: Text(
-            name,
-            style: Theme.of(context).textTheme.headlineMedium,
-          ),
+          child: Text(name, style: Theme.of(context).textTheme.headlineMedium),
         ),
         Text(university),
       ],

@@ -49,7 +49,10 @@ class _AboutScreenState extends State<AboutScreen> {
               const Divider(),
               ListTile(title: const Text('Version'), trailing: Text(version)),
               const ListTile(title: Text('Build mode'), trailing: Text(_mode)),
-              const ListTile(title: Text('Environment'), trailing: Text(Env.name)),
+              const ListTile(
+                title: Text('Environment'),
+                trailing: Text(Env.name),
+              ),
               const ListTile(title: Text('API host'), trailing: Text(Env.host)),
               if (Env.useFakes)
                 const ListTile(

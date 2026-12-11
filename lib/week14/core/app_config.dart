@@ -12,7 +12,10 @@ class AppConfig {
 
   /// [allowOverride] is kDebugMode at the call site: a release build never
   /// reads the stored override, even if one is left on the device.
-  static AppConfig load(SharedPreferences prefs, {required bool allowOverride}) {
+  static AppConfig load(
+    SharedPreferences prefs, {
+    required bool allowOverride,
+  }) {
     final override = allowOverride ? prefs.getString(devHostKey) : null;
     return AppConfig(host: override ?? Env.host, prefs: prefs);
   }

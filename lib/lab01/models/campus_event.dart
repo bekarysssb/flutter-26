@@ -40,20 +40,22 @@ class CampusEvent {
     List<String> attendees = const [],
     this.description,
     this.favourite = false,
-  }) : _attendees = attendees;
+  }) // Public named parameter, private field: kept explicit on purpose.
+    // ignore: prefer_initializing_formals
+    : _attendees = attendees;
 
   /// R3: defaults of a new event.
   CampusEvent.empty()
-      : id = DateTime.now().microsecondsSinceEpoch.toString(),
-        title = '',
-        category = EventCategory.tech,
-        starts = DateTime.now().add(const Duration(days: 1)),
-        location = '',
-        capacity = 30,
-        online = false,
-        _attendees = const [],
-        description = null,
-        favourite = false;
+    : id = DateTime.now().microsecondsSinceEpoch.toString(),
+      title = '',
+      category = EventCategory.tech,
+      starts = DateTime.now().add(const Duration(days: 1)),
+      location = '',
+      capacity = 30,
+      online = false,
+      _attendees = const [],
+      description = null,
+      favourite = false;
 
   final String id;
   final String title;
@@ -97,26 +99,25 @@ class CampusEvent {
     List<String>? attendees,
     String? description,
     bool? favourite,
-  }) =>
-      CampusEvent(
-        id: id,
-        title: title ?? this.title,
-        category: category ?? this.category,
-        starts: starts ?? this.starts,
-        location: location ?? this.location,
-        capacity: capacity ?? this.capacity,
-        online: online ?? this.online,
-        attendees: attendees ?? _attendees,
-        description: description ?? this.description,
-        favourite: favourite ?? this.favourite,
-      );
+  }) => CampusEvent(
+    id: id,
+    title: title ?? this.title,
+    category: category ?? this.category,
+    starts: starts ?? this.starts,
+    location: location ?? this.location,
+    capacity: capacity ?? this.capacity,
+    online: online ?? this.online,
+    attendees: attendees ?? _attendees,
+    description: description ?? this.description,
+    favourite: favourite ?? this.favourite,
+  );
 
   CampusEvent join(String name) => copyWith(attendees: [..._attendees, name]);
 
   CampusEvent leave(String name) => copyWith(
-        attendees: [
-          for (final n in _attendees)
-            if (n != name) n,
-        ],
-      );
+    attendees: [
+      for (final n in _attendees)
+        if (n != name) n,
+    ],
+  );
 }

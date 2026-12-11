@@ -38,7 +38,9 @@ void main() {
       );
       expect(
         () => api.getJson('/users'),
-        throwsA(isA<HttpStatusException>().having((e) => e.statusCode, 'code', 500)),
+        throwsA(
+          isA<HttpStatusException>().having((e) => e.statusCode, 'code', 500),
+        ),
       );
     });
 
@@ -60,7 +62,9 @@ void main() {
     });
 
     test('error', () async {
-      final m = UsersModel(FakeUserRepository(fail: true, delay: Duration.zero));
+      final m = UsersModel(
+        FakeUserRepository(fail: true, delay: Duration.zero),
+      );
       await m.load();
       expect(m.state, isA<UsersError>());
       expect((m.state as UsersError).error, isA<NetworkException>());
@@ -73,16 +77,15 @@ void main() {
     });
   });
 
-  testWidgets('shows two fake users, then Retry after a failure', (tester) async {
+  testWidgets('shows two fake users, then Retry after a failure', (
+    tester,
+  ) async {
     SharedPreferences.setMockInitialValues({});
     final prefs = await SharedPreferences.getInstance();
     final repo = FakeUserRepository(delay: Duration.zero, fail: true);
 
     await tester.pumpWidget(
-      UsersApp(
-        repo: repo,
-        config: AppConfig.load(prefs, allowOverride: false),
-      ),
+      UsersApp(repo: repo, config: AppConfig.load(prefs, allowOverride: false)),
     );
     await tester.pumpAndSettle();
     expect(find.text('You are offline'), findsOneWidget);

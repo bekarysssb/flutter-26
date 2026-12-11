@@ -16,7 +16,7 @@ Experiment: I hard-coded `versionCode = 1` in Gradle and bumped pubspec to `+3`.
 ## Level 2 — Signing key
 
 - Keystore: `~/upload-keystore.jks` (outside the repo), alias `upload`.
-- Backup location: google drive package (e.g. Google Drive / USB stick — never the password).
+- Backup location: Google Drive, private folder (the password is not stored next to it).
 
 `keytool -printcert -jarfile build/app/outputs/flutter-apk/app-release.apk` prints **"Not a signed jar file"**. keytool only reads the old v1 (JAR) signature, and with minSdk >= 24 Gradle signs with v2 only. The real check is apksigner:
 

@@ -49,8 +49,7 @@ class DetailScreen extends StatelessWidget {
             Text(book.read ? 'Read' : 'Unread'),
             const SizedBox(height: 16),
             FilledButton(
-              onPressed: () =>
-                  Navigator.of(context).pop(BookAction.toggleRead),
+              onPressed: () => Navigator.of(context).pop(BookAction.toggleRead),
               child: Text(book.read ? 'Mark as unread' : 'Mark as read'),
             ),
             OutlinedButton(

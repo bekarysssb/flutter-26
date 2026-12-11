@@ -116,18 +116,18 @@ class _EventsTabState extends State<EventsTab> {
         Expanded(
           child: visible.isEmpty
               ? (widget.events.isEmpty
-                  ? EmptyState(
-                      icon: Icons.event_busy,
-                      message: 'No events yet',
-                      actionLabel: 'Add event',
-                      onAction: widget.onAdd,
-                    )
-                  : EmptyState(
-                      icon: Icons.search_off,
-                      message: 'No events match',
-                      actionLabel: 'Clear search',
-                      onAction: _clearSearch,
-                    ))
+                    ? EmptyState(
+                        icon: Icons.event_busy,
+                        message: 'No events yet',
+                        actionLabel: 'Add event',
+                        onAction: widget.onAdd,
+                      )
+                    : EmptyState(
+                        icon: Icons.search_off,
+                        message: 'No events match',
+                        actionLabel: 'Clear search',
+                        onAction: _clearSearch,
+                      ))
               : EventList(
                   events: visible,
                   onOpen: widget.onOpen,

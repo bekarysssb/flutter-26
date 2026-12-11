@@ -23,10 +23,10 @@ class EventList extends StatelessWidget {
     return LayoutBuilder(
       builder: (context, constraints) {
         Widget card(CampusEvent e) => EventCard(
-              event: e,
-              onTap: () => onOpen(e),
-              onFavourite: () => onFavourite(e),
-            );
+          event: e,
+          onTap: () => onOpen(e),
+          onFavourite: () => onFavourite(e),
+        );
 
         if (constraints.maxWidth >= 600) {
           return GridView.builder(

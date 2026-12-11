@@ -57,9 +57,8 @@ class _AddBookScreenState extends State<AddBookScreen> {
               decoration: const InputDecoration(labelText: 'Title'),
               textInputAction: TextInputAction.next,
               onTapOutside: _unfocus,
-              validator: (v) => (v ?? '').trim().length < 2
-                  ? 'Title is too short'
-                  : null,
+              validator: (v) =>
+                  (v ?? '').trim().length < 2 ? 'Title is too short' : null,
             ),
             TextFormField(
               controller: _author,
@@ -67,7 +66,7 @@ class _AddBookScreenState extends State<AddBookScreen> {
               textInputAction: TextInputAction.next,
               onTapOutside: _unfocus,
               validator: (v) =>
-              (v ?? '').trim().isEmpty ? 'Author is required' : null,
+                  (v ?? '').trim().isEmpty ? 'Author is required' : null,
             ),
             TextFormField(
               controller: _pages,

@@ -62,7 +62,9 @@ class _SettingsScreenState extends State<SettingsScreen> {
     if (!mounted) return;
     setState(() {});
     ScaffoldMessenger.of(context).showSnackBar(
-      const SnackBar(content: Text('Saved. Restart the app to use the new host.')),
+      const SnackBar(
+        content: Text('Saved. Restart the app to use the new host.'),
+      ),
     );
   }
 }
@@ -97,11 +99,14 @@ class _HostDialogState extends State<_HostDialog> {
       content: TextField(
         controller: _controller,
         autofocus: true,
-        decoration: const InputDecoration(hintText: 'example.com or 10.0.2.2:8080'),
+        decoration: const InputDecoration(
+          hintText: 'example.com or 10.0.2.2:8080',
+        ),
       ),
       actions: [
         TextButton(
-          onPressed: () => Navigator.pop(context, const _HostChoice('', reset: true)),
+          onPressed: () =>
+              Navigator.pop(context, const _HostChoice('', reset: true)),
           child: const Text('Reset'),
         ),
         TextButton(

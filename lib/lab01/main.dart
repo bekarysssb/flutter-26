@@ -11,11 +11,11 @@ void main() => runApp(const MyApp());
 const seedColor = Color(0xFF00695C);
 
 ThemeData buildTheme(Brightness brightness) => ThemeData(
-      colorScheme: ColorScheme.fromSeed(
-        seedColor: seedColor,
-        brightness: brightness,
-      ),
-    );
+  colorScheme: ColorScheme.fromSeed(
+    seedColor: seedColor,
+    brightness: brightness,
+  ),
+);
 
 class MyApp extends StatefulWidget {
   const MyApp({super.key});
@@ -31,17 +31,17 @@ class _MyAppState extends State<MyApp> {
 
   @override
   Widget build(BuildContext context) => MaterialApp(
-        title: 'Campus Events',
-        theme: buildTheme(Brightness.light),
-        darkTheme: buildTheme(Brightness.dark),
+    title: 'Campus Events',
+    theme: buildTheme(Brightness.light),
+    darkTheme: buildTheme(Brightness.dark),
+    themeMode: _mode,
+    routes: {
+      Routes.home: (_) => Shell(
         themeMode: _mode,
-        routes: {
-          Routes.home: (_) => Shell(
-                themeMode: _mode,
-                onThemeMode: (m) => setState(() => _mode = m),
-              ),
-        },
-        onGenerateRoute: onGenerateRoute,
-        onUnknownRoute: onUnknownRoute,
-      );
+        onThemeMode: (m) => setState(() => _mode = m),
+      ),
+    },
+    onGenerateRoute: onGenerateRoute,
+    onUnknownRoute: onUnknownRoute,
+  );
 }

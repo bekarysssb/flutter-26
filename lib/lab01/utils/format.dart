@@ -40,7 +40,7 @@ String capitalize(String s) =>
 
 /// R9: exhaustive switch expression over the sealed class.
 String countdownText(Countdown c) => switch (c) {
-      Upcoming(left: var left) => 'Starts in ${formatDuration(left)}',
-      Started(ago: var ago) => 'Started ${formatDuration(ago)} ago',
-      Ended() => 'Ended',
-    };
+  Upcoming(left: var left) => 'Starts in ${formatDuration(left)}',
+  Started(ago: var ago) => 'Started ${formatDuration(ago)} ago',
+  Ended() => 'Ended',
+};

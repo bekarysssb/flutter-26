@@ -24,7 +24,8 @@ Route<dynamic>? onGenerateRoute(RouteSettings settings) {
   return null;
 }
 
-Route<dynamic> onUnknownRoute(RouteSettings settings) => MaterialPageRoute<void>(
+Route<dynamic> onUnknownRoute(RouteSettings settings) =>
+    MaterialPageRoute<void>(
       settings: settings,
       builder: (_) => Scaffold(
         appBar: AppBar(title: const Text('Not found')),

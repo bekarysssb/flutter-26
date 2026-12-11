@@ -1,3 +1,6 @@
+// A console exercise: print is the output here, not debugging.
+// ignore_for_file: avoid_print
+
 import 'data.dart';
 import 'models.dart';
 import 'catalogue.dart';
@@ -6,7 +9,7 @@ import 'shelf_state.dart';
 void main() {
   final library = Library();
 
-  for (final json in rawBooks){
+  for (final json in rawBooks) {
     library.add(Book.fromJson(json));
   }
   library.open();

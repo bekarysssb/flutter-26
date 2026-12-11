@@ -98,10 +98,9 @@ class _DetailScreenState extends State<DetailScreen> {
 
   /// R27 on the edit side: await, null, mounted, setState.
   Future<void> _edit() async {
-    final updated = await Navigator.of(context).pushNamed<CampusEvent>(
-      Routes.form,
-      arguments: FormArgs(event: _event),
-    );
+    final updated = await Navigator.of(
+      context,
+    ).pushNamed<CampusEvent>(Routes.form, arguments: FormArgs(event: _event));
     if (updated == null) return;
     if (!mounted) return;
     setState(() => _event = updated);
@@ -238,8 +237,8 @@ class _DetailScreenState extends State<DetailScreen> {
                     joined
                         ? 'Leave'
                         : blocked
-                            ? 'Full'
-                            : 'Register',
+                        ? 'Full'
+                        : 'Register',
                   ),
                 ),
               ),

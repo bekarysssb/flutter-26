@@ -40,9 +40,8 @@ class _LibraryScreenState extends State<LibraryScreen> {
   }
 
   Future<void> _add() async {
-    final book = await Navigator.of(context).push<Book>(
-      MaterialPageRoute(builder: (_) => const AddBookScreen()),
-    );
+    final book = await Navigator.of(context)
+        .push<Book>(MaterialPageRoute(builder: (_) => const AddBookScreen()));
     if (book == null) return;
     if (!mounted) return;
     setState(() => _books.add(book));
