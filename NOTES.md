@@ -9,10 +9,14 @@
 
 Experiment: I hard-coded `versionCode = 1` in Gradle and bumped pubspec to `+3`. About still showed `(1)`, which is the third-upload rejection from the lecture. I reverted to `flutter.versionCode`.
 
+**Why the phone shows `(2002)` and not `(2)`:** with `--split-per-abi` Flutter adds `1000 × ABI number` to the versionCode, so each per-ABI APK gets its own code (armeabi-v7a = 1, arm64-v8a = 2, x86_64 = 4). `1.0.1+2` becomes versionCode **2002** in the arm64 APK, 1002 in v7a and 4002 in x86_64. A store can then serve the right APK per device, and every split still increases when pubspec's `+N` goes up. `-P force-version-code-ignoring-abi=true` would turn this off.
+
+**My own mistake, kept as a lesson:** I first bumped only the build number (`1.0.0+2`) and published the release titled `1.0.1+2`, so the phone showed `1.0.0 (2002)`. The title and the binary disagreed. I fixed pubspec to `1.0.1+2`, rebuilt and replaced the APK on the release. Always check the About screen on the installed file, not the release page.
+
 ## Level 2 — Signing key
 
 - Keystore: `~/upload-keystore.jks` (outside the repo), alias `upload`.
-- Backup location: locally desktop/flutter-key (e.g. Google Drive / USB stick — never the password).
+- Backup location: google drive package (e.g. Google Drive / USB stick — never the password).
 
 `keytool -printcert -jarfile build/app/outputs/flutter-apk/app-release.apk` prints **"Not a signed jar file"**. keytool only reads the old v1 (JAR) signature, and with minSdk >= 24 Gradle signs with v2 only. The real check is apksigner:
 
