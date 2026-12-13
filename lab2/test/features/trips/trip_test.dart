@@ -14,14 +14,17 @@ Map<String, dynamic> tripJson() => {
 };
 
 void main() {
-  test('fromJson: dates parsed, int budget read as num, nullable fields null', () {
-    final trip = Trip.fromJson(tripJson());
-    expect(trip.startDate, DateTime(2027, 4, 1));
-    expect(trip.budget, 900000.0);
-    expect(trip.status, TripStatus.planned);
-    expect(trip.notes, isNull);
-    expect(trip.rating, isNull);
-  });
+  test(
+    'fromJson: dates parsed, int budget read as num, nullable fields null',
+    () {
+      final trip = Trip.fromJson(tripJson());
+      expect(trip.startDate, DateTime(2027, 4, 1));
+      expect(trip.budget, 900000.0);
+      expect(trip.status, TripStatus.planned);
+      expect(trip.notes, isNull);
+      expect(trip.rating, isNull);
+    },
+  );
 
   test('a wrong type is a FieldError for that field', () {
     final json = tripJson()..['budget'] = 'a lot';
@@ -49,6 +52,15 @@ void main() {
     expect(Trip.fromJson({...tripJson(), 'rating': 39}).rating, isNull);
     expect(Trip.fromJson({...tripJson(), 'rating': 0}).rating, isNull);
     expect(Trip.fromJson({...tripJson(), 'rating': 5}).rating, 5);
+  });
+
+  test('one night is "1 night", not "1 nights" (the 1.0.1 fix)', () {
+    final oneNight = Trip.fromJson({
+      ...tripJson(),
+      'endDate': '2027-04-02T00:00:00.000',
+    });
+    expect(oneNight.nightsLabel, '1 night');
+    expect(Trip.fromJson(tripJson()).nightsLabel, '9 nights');
   });
 
   test('nights and daysUntil are derived in the model', () {

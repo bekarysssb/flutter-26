@@ -9,7 +9,9 @@
 		<key>CFBundleDisplayName</key>
 		<string>Trips</string>
 		<key>NSCameraUsageDescription</key>
-		<string>Trips uses the camera to take your profile photo.</string>
+		<string>Trips uses the camera for your profile photo and trip memories.</string>
+		<key>NSPhotoLibraryUsageDescription</key>
+		<string>Trips lets you pick a photo to remember a trip.</string>
 		<key>CFBundleExecutable</key>
 		<string>$(EXECUTABLE_NAME)</string>
 		<key>CFBundleIdentifier</key>

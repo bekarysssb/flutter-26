@@ -1,6 +1,10 @@
+import 'dart:io';
+
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
 
 import '../../../core/format/date.dart';
+import '../memories_model.dart';
 import '../trip.dart';
 
 class TripTile extends StatelessWidget {
@@ -21,11 +25,19 @@ class TripTile extends StatelessWidget {
     final rating = trip.rating;
     final code = trip.countryCode;
     final initials = code.length > 2 ? code.substring(0, 2) : code;
+    // select: this row rebuilds only when its own photo changes (R18).
+    final photo = context.select<MemoriesModel, String?>(
+      (m) => m.photoFor(trip.id),
+    );
     return ListTile(
-      leading: CircleAvatar(child: Text(initials)),
+      leading: CircleAvatar(
+        foregroundImage: photo == null ? null : FileImage(File(photo)),
+        onForegroundImageError: photo == null ? null : (_, _) {},
+        child: Text(initials),
+      ),
       title: Text(trip.countryName),
       subtitle: Text(
-        '$dates · ${trip.nights} nights · ${trip.status.label}'
+        '$dates · ${trip.nightsLabel} · ${trip.status.label}'
         '${rating == null ? '' : ' · ${'★' * rating}'}',
       ),
       onTap: onEdit,

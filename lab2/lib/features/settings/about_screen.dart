@@ -51,7 +51,10 @@ class _AboutScreenState extends State<AboutScreen> {
                 title: Text('Collection host'),
                 subtitle: Text('${Env.collectionHost}${Env.collectionBase}'),
               ),
-              const ListTile(title: Text('Auth host'), subtitle: Text(Env.authHost)),
+              const ListTile(
+                title: Text('Auth host'),
+                subtitle: Text(Env.authHost),
+              ),
               if (Env.useFakes)
                 const ListTile(
                   title: Text('Data'),

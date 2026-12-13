@@ -6,6 +6,7 @@ import '../features/countries/countries_model.dart';
 import '../features/countries/country_repository.dart';
 import '../features/settings/photo_service.dart';
 import '../features/settings/settings_model.dart';
+import '../features/trips/memories_model.dart';
 import '../features/trips/trip_repository.dart';
 import '../features/trips/trips_model.dart';
 import 'app_deps.dart';
@@ -30,6 +31,7 @@ class TripsApp extends StatelessWidget {
         Provider<TripRepository>.value(value: deps.trips),
         Provider<PhotoService>.value(value: deps.photos),
         ChangeNotifierProvider<SettingsModel>.value(value: deps.settings),
+        ChangeNotifierProvider<MemoriesModel>.value(value: deps.memories),
         ChangeNotifierProvider(create: (_) => AuthModel(deps.auth, deps.store)),
         ChangeNotifierProvider(
           create: (_) => CountriesModel(

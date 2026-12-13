@@ -2,8 +2,7 @@
 /// Each returns null when the value is valid, or the message to show
 /// beside the field.
 abstract final class TripValidators {
-  static String? date(DateTime? value) =>
-      value == null ? 'Pick a date' : null;
+  static String? date(DateTime? value) => value == null ? 'Pick a date' : null;
 
   /// Depends on another field: the end must come after the start.
   static String? endDate(DateTime? start, DateTime? end) {

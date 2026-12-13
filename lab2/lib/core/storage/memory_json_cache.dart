@@ -3,7 +3,8 @@ import 'json_cache.dart';
 
 /// Cache in memory: for tests and for the fake build.
 class MemoryJsonCache implements JsonCache {
-  MemoryJsonCache({DateTime Function()? clock}) : _clock = clock ?? DateTime.now;
+  MemoryJsonCache({DateTime Function()? clock})
+    : _clock = clock ?? DateTime.now;
 
   final DateTime Function() _clock;
   final _entries = <String, CachedJson>{};

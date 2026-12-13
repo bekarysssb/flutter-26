@@ -41,7 +41,8 @@ class Country {
       population: json.field<num>('population').toInt(),
       area: area?.optional<num>('kilometers')?.toDouble(),
       currencies: [
-        for (final item in _objects(json, 'currencies')) Currency.fromJson(item),
+        for (final item in _objects(json, 'currencies'))
+          Currency.fromJson(item),
       ],
       languages: {
         for (final item in _objects(json, 'languages'))
@@ -101,7 +102,9 @@ class Country {
     if (population >= 1000000) {
       return '${(population / 1000000).toStringAsFixed(1)} M';
     }
-    if (population >= 1000) return '${(population / 1000).toStringAsFixed(0)} K';
+    if (population >= 1000) {
+      return '${(population / 1000).toStringAsFixed(0)} K';
+    }
     return '$population';
   }
 

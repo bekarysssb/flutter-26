@@ -71,7 +71,9 @@ class FakeTripRepository implements TripRepository {
   @override
   Future<Trip> update(Trip trip) async {
     await _wait();
-    if (!_trips.containsKey(trip.id)) throw NotFoundException('trip ${trip.id}');
+    if (!_trips.containsKey(trip.id)) {
+      throw NotFoundException('trip ${trip.id}');
+    }
     _trips[trip.id] = trip;
     return trip;
   }

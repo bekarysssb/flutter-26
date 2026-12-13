@@ -24,11 +24,8 @@ class ApiClient {
 
   /// The app's client: a real http.Client. Tests pass a MockClient to the
   /// main constructor instead.
-  ApiClient.standard({
-    required String host,
-    SecureStore? store,
-    String? apiKey,
-  }) : this(http.Client(), host: host, store: store, apiKey: apiKey);
+  ApiClient.standard({required String host, SecureStore? store, String? apiKey})
+    : this(http.Client(), host: host, store: store, apiKey: apiKey);
 
   final http.Client _client;
   final String host;
@@ -81,13 +78,16 @@ class ApiClient {
       request.body = jsonEncode(body);
     }
     final key = apiKey;
-    final token = (key != null && key.isNotEmpty) ? key : await store?.readToken();
+    final token = (key != null && key.isNotEmpty)
+        ? key
+        : await store?.readToken();
     if (token != null) request.headers['Authorization'] = 'Bearer $token';
 
     final watch = Stopwatch()..start();
     try {
       final streamed = await _client.send(request).timeout(timeout);
-      final response = await http.Response.fromStream(streamed).timeout(timeout);
+      final response = await http.Response.fromStream(streamed)
+          .timeout(timeout);
       _log(method, uri, '${response.statusCode}', watch);
       return response;
     } on TimeoutException {

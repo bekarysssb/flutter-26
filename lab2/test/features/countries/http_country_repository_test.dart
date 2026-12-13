@@ -50,25 +50,31 @@ void main() {
     expect(cached.savedAt, isNotNull);
   });
 
-  test('offline with no cache → NoConnectionException (honest offline view)', () {
-    final repo = _repo((_) => throw const SocketException('down'));
-    expect(repo.search(), throwsA(isA<NoConnectionException>()));
-  });
+  test(
+    'offline with no cache → NoConnectionException (honest offline view)',
+    () {
+      final repo = _repo((_) => throw const SocketException('down'));
+      expect(repo.search(), throwsA(isA<NoConnectionException>()));
+    },
+  );
 
-  test('pages through the list while meta.more is true; sends the key', () async {
-    final offsets = <String?>[];
-    String? auth;
-    final repo = _repo((request) async {
-      offsets.add(request.url.queryParameters['offset']);
-      auth = request.headers['Authorization'];
-      final first = request.url.queryParameters['offset'] == '0';
-      return http.Response(_envelope([_japan()], more: first), 200);
-    });
-    final page = await repo.search();
-    expect(offsets, ['0', '1']);
-    expect(page.countries, hasLength(2));
-    expect(auth, 'Bearer k');
-  });
+  test(
+    'pages through the list while meta.more is true; sends the key',
+    () async {
+      final offsets = <String?>[];
+      String? auth;
+      final repo = _repo((request) async {
+        offsets.add(request.url.queryParameters['offset']);
+        auth = request.headers['Authorization'];
+        final first = request.url.queryParameters['offset'] == '0';
+        return http.Response(_envelope([_japan()], more: first), 200);
+      });
+      final page = await repo.search();
+      expect(offsets, ['0', '1']);
+      expect(page.countries, hasLength(2));
+      expect(auth, 'Bearer k');
+    },
+  );
 
   test('a search with no match (404) is an empty page, not an error', () async {
     final repo = _repo((_) async => http.Response('{"errors":[]}', 404));
@@ -91,13 +97,16 @@ void main() {
     );
   });
 
-  test('the old v3.1 deprecation answer (no data.objects) is a bad response', () {
-    final repo = _repo(
-      (_) async => http.Response(
-        '{"success":false,"data":null,"errors":[{"message":"deprecated"}]}',
-        200,
-      ),
-    );
-    expect(repo.search(), throwsA(isA<BadResponseException>()));
-  });
+  test(
+    'the old v3.1 deprecation answer (no data.objects) is a bad response',
+    () {
+      final repo = _repo(
+        (_) async => http.Response(
+          '{"success":false,"data":null,"errors":[{"message":"deprecated"}]}',
+          200,
+        ),
+      );
+      expect(repo.search(), throwsA(isA<BadResponseException>()));
+    },
+  );
 }

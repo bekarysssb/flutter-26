@@ -6,6 +6,7 @@ import 'package:trips/core/app_deps.dart';
 import 'package:trips/core/storage/memory_secure_store.dart';
 import 'package:trips/core/trips_app.dart';
 import 'package:trips/features/settings/settings_model.dart';
+import 'package:trips/features/trips/memories_model.dart';
 
 Future<AppDeps> _deps(MemorySecureStore store) async {
   SharedPreferences.setMockInitialValues({});
@@ -13,6 +14,7 @@ Future<AppDeps> _deps(MemorySecureStore store) async {
   return AppDeps.fakes(
     store: store,
     settings: SettingsModel(prefs),
+    memories: MemoriesModel(prefs),
     delay: Duration.zero,
   );
 }
@@ -22,7 +24,9 @@ void main() {
     tester,
   ) async {
     final store = MemorySecureStore();
-    await tester.pumpWidget(TripsApp(deps: await _deps(store), signedIn: false));
+    await tester.pumpWidget(
+      TripsApp(deps: await _deps(store), signedIn: false),
+    );
     await tester.pumpAndSettle();
     expect(find.widgetWithText(AppBar, 'Sign in'), findsOneWidget);
 

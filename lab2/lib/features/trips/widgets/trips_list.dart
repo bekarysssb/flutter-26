@@ -6,6 +6,7 @@ import '../../../core/api/api_exception.dart';
 import '../../../core/routes.dart';
 import '../trip.dart';
 import '../trip_form_args.dart';
+import '../memories_model.dart';
 import '../trips_model.dart';
 import 'trip_tile.dart';
 
@@ -16,10 +17,8 @@ class TripsList extends StatelessWidget {
 
   Future<void> _edit(BuildContext context, Trip trip) async {
     final messenger = ScaffoldMessenger.of(context);
-    final saved = await Navigator.of(context).pushNamed<Trip>(
-      Routes.tripForm,
-      arguments: TripFormArgs.edit(trip),
-    );
+    final saved = await Navigator.of(context)
+        .pushNamed<Trip>(Routes.tripForm, arguments: TripFormArgs.edit(trip));
     if (saved == null || !context.mounted) return;
     messenger.showSnackBar(const SnackBar(content: Text('Trip updated')));
   }
@@ -27,6 +26,7 @@ class TripsList extends StatelessWidget {
   /// Asks first (R23); the row disappears only after the server agreed.
   Future<void> _delete(BuildContext context, Trip trip) async {
     final model = context.read<TripsModel>();
+    final memories = context.read<MemoriesModel>();
     final messenger = ScaffoldMessenger.of(context);
     final confirmed = await showDialog<bool>(
       context: context,
@@ -48,6 +48,7 @@ class TripsList extends StatelessWidget {
     if (confirmed != true) return;
     try {
       await model.delete(trip.id);
+      await memories.remove(trip.id); // only after the server agreed
       messenger.showSnackBar(const SnackBar(content: Text('Trip deleted')));
     } on ApiException catch (e) {
       messenger.showSnackBar(SnackBar(content: Text(apiErrorText(e))));

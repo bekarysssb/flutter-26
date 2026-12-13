@@ -5,6 +5,7 @@ import '../features/countries/fake_country_repository.dart';
 import '../features/settings/photo_service.dart';
 import '../features/settings/settings_model.dart';
 import '../features/trips/fake_trip_repository.dart';
+import '../features/trips/memories_model.dart';
 import '../features/trips/trip_repository.dart';
 import 'storage/secure_store.dart';
 
@@ -17,6 +18,7 @@ class AppDeps {
     required this.auth,
     required this.store,
     required this.settings,
+    required this.memories,
     required this.photos,
   });
 
@@ -25,6 +27,7 @@ class AppDeps {
   factory AppDeps.fakes({
     required SecureStore store,
     required SettingsModel settings,
+    required MemoriesModel memories,
     Duration delay = const Duration(milliseconds: 300),
   }) => AppDeps(
     countries: FakeCountryRepository(delay: delay),
@@ -32,6 +35,7 @@ class AppDeps {
     auth: FakeAuthRepository(delay: delay),
     store: store,
     settings: settings,
+    memories: memories,
     photos: PhotoService(),
   );
 
@@ -40,5 +44,6 @@ class AppDeps {
   final AuthRepository auth;
   final SecureStore store;
   final SettingsModel settings;
+  final MemoriesModel memories;
   final PhotoService photos;
 }

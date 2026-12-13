@@ -32,7 +32,8 @@ class SettingsScreen extends StatelessWidget {
           SwitchListTile(
             title: const Text('Dark mode'),
             value: settings.darkMode,
-            onChanged: (value) => context.read<SettingsModel>().setDarkMode(value),
+            onChanged: (value) =>
+                context.read<SettingsModel>().setDarkMode(value),
           ),
           ListTile(
             title: const Text('Default region'),

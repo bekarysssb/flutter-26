@@ -2,5 +2,12 @@
 abstract final class Regions {
   static const all = 'All';
 
-  static const values = [all, 'Africa', 'Americas', 'Asia', 'Europe', 'Oceania'];
+  static const values = [
+    all,
+    'Africa',
+    'Americas',
+    'Asia',
+    'Europe',
+    'Oceania',
+  ];
 }

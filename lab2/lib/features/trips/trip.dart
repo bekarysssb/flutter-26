@@ -58,6 +58,9 @@ class Trip {
   /// Derived values live in the model (R16).
   int get nights => endDate.difference(startDate).inDays;
 
+  /// "1 night", "9 nights" — fixed in 1.0.1 (it said "1 nights").
+  String get nightsLabel => nights == 1 ? '1 night' : '$nights nights';
+
   double get budgetPerNight => nights <= 0 ? budget : budget / nights;
 
   /// Whole days from [today] to the start; negative once it has started.

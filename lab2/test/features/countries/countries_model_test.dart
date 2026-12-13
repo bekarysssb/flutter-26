@@ -11,8 +11,10 @@ import 'package:trips/features/countries/regions.dart';
 /// Always answers from "the cache".
 class _StaleRepo implements CountryRepository {
   @override
-  Future<CountryPage> search({String query = '', String region = Regions.all}) async =>
-      CountryPage(const [], savedAt: DateTime(2026, 12, 1));
+  Future<CountryPage> search({
+    String query = '',
+    String region = Regions.all,
+  }) async => CountryPage(const [], savedAt: DateTime(2026, 12, 1));
 
   @override
   Future<Country> byCode(String code) => throw UnimplementedError();
@@ -50,7 +52,9 @@ void main() {
     final model = CountriesModel(FakeCountryRepository(delay: Duration.zero));
     model.selectRegion('Asia'); // starts a load we do not await…
     await model.load(); // …this newer one wins (the generation check)
-    final names = (model.state as Loaded<Country>).items.map((c) => c.name.common);
+    final names = (model.state as Loaded<Country>).items.map(
+      (c) => c.name.common,
+    );
     expect(names, containsAll(['Japan', 'Kazakhstan']));
     expect(names, isNot(contains('France')));
   });

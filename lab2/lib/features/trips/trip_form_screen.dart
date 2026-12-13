@@ -9,6 +9,7 @@ import 'trip_form_args.dart';
 import 'trip_status.dart';
 import 'trip_validators.dart';
 import 'trips_model.dart';
+import 'widgets/memory_photo_card.dart';
 
 /// Create and edit in one screen (R24, R25). Returns the saved trip through
 /// Navigator.pop; Back returns null.
@@ -125,9 +126,8 @@ class _TripFormScreenState extends State<TripFormScreen> {
     } on ApiException catch (e) {
       if (!mounted) return;
       setState(() => _saving = false);
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text(apiErrorText(e))),
-      );
+      ScaffoldMessenger.of(context)
+          .showSnackBar(SnackBar(content: Text(apiErrorText(e))));
     }
   }
 
@@ -190,6 +190,12 @@ class _TripFormScreenState extends State<TripFormScreen> {
                 _notesField(),
                 const SizedBox(height: 24),
                 _saveButton(),
+                // 1.1.0: a photo to remember, for a saved trip that is done.
+                if (_editing case final trip? when _status == TripStatus.done)
+                  Padding(
+                    padding: const EdgeInsets.only(top: 24),
+                    child: MemoryPhotoCard(trip: trip),
+                  ),
               ],
             ),
           ),
@@ -233,7 +239,7 @@ class _TripFormScreenState extends State<TripFormScreen> {
     ],
     onChanged: (value) {
       if (value == null) return;
-      _status = value;
+      setState(() => _status = value); // Done shows the memory photo card
       _markDirty();
     },
   );

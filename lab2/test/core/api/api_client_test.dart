@@ -25,7 +25,9 @@ void main() {
       final api = _client((_) async => http.Response('oops', 500));
       expect(
         api.get('/x'),
-        throwsA(isA<ServerException>().having((e) => e.statusCode, 'code', 500)),
+        throwsA(
+          isA<ServerException>().having((e) => e.statusCode, 'code', 500),
+        ),
       );
     });
 
@@ -38,13 +40,18 @@ void main() {
       final api = _client((_) async => http.Response('', 422));
       expect(
         api.get('/x'),
-        throwsA(isA<RequestException>().having((e) => e.statusCode, 'code', 422)),
+        throwsA(
+          isA<RequestException>().having((e) => e.statusCode, 'code', 422),
+        ),
       );
     });
 
     test('a create that answers 200 instead of 201 is a bad response', () {
       final api = _client((_) async => http.Response('{}', 200));
-      expect(api.post('/trips', {'a': 1}), throwsA(isA<BadResponseException>()));
+      expect(
+        api.post('/trips', {'a': 1}),
+        throwsA(isA<BadResponseException>()),
+      );
     });
   });
 
@@ -54,13 +61,16 @@ void main() {
       expect(api.get('/x'), throwsA(isA<NoConnectionException>()));
     });
 
-    test('a server that never answers → NoConnectionException after the timeout', () {
-      final api = _client(
-        (_) => Completer<http.Response>().future,
-        timeout: const Duration(milliseconds: 50),
-      );
-      expect(api.get('/x'), throwsA(isA<NoConnectionException>()));
-    });
+    test(
+      'a server that never answers → NoConnectionException after the timeout',
+      () {
+        final api = _client(
+          (_) => Completer<http.Response>().future,
+          timeout: const Duration(milliseconds: 50),
+        );
+        expect(api.get('/x'), throwsA(isA<NoConnectionException>()));
+      },
+    );
 
     test('broken JSON → BadResponseException', () {
       final api = _client((_) async => http.Response('not json', 200));

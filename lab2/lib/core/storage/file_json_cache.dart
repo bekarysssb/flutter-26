@@ -17,10 +17,7 @@ class FileJsonCache implements JsonCache {
 
   @override
   Future<void> write(String key, Object json) async {
-    final payload = {
-      'savedAt': DateTime.now().toIso8601String(),
-      'data': json,
-    };
+    final payload = {'savedAt': DateTime.now().toIso8601String(), 'data': json};
     await _file(key).writeAsString(jsonEncode(payload), flush: true);
   }
 

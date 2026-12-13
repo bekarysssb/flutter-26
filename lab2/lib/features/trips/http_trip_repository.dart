@@ -16,7 +16,9 @@ class HttpTripRepository implements TripRepository {
   @override
   Future<List<Trip>> getAll() async {
     final json = await _api.get(_path);
-    if (json is! List) throw const BadResponseException('trips: expected a list');
+    if (json is! List) {
+      throw const BadResponseException('trips: expected a list');
+    }
     return [for (final item in json) _parse(item)];
   }
 

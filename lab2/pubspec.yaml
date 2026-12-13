@@ -2,7 +2,7 @@ name: trips
 description: "Trips — a travel planner: countries from restcountries.com, your trips on a CRUD backend (Lab 2)."
 publish_to: 'none'
 
-version: 1.0.0+1
+version: 1.1.0+2
 
 environment:
   sdk: ^3.13.2

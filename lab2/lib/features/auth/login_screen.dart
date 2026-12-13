@@ -63,7 +63,9 @@ class _LoginScreenState extends State<LoginScreen> {
                   Text(
                     _message(error),
                     textAlign: TextAlign.center,
-                    style: TextStyle(color: Theme.of(context).colorScheme.error),
+                    style: TextStyle(
+                      color: Theme.of(context).colorScheme.error,
+                    ),
                   ),
                 ],
                 const SizedBox(height: 24),
@@ -88,7 +90,8 @@ class _LoginScreenState extends State<LoginScreen> {
     textInputAction: TextInputAction.next,
     autofillHints: const [AutofillHints.username],
     onTapOutside: (_) => FocusScope.of(context).unfocus(),
-    validator: (v) => (v?.trim().isEmpty ?? true) ? 'Enter your username' : null,
+    validator: (v) =>
+        (v?.trim().isEmpty ?? true) ? 'Enter your username' : null,
   );
 
   Widget _passwordField() => TextFormField(

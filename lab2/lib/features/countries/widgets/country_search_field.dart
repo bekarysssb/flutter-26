@@ -31,8 +31,10 @@ class CountrySearchField extends StatelessWidget {
           ),
           border: const OutlineInputBorder(),
         ),
-        onChanged: (value) => context.read<CountriesModel>().onQueryChanged(value),
-        onSubmitted: (value) => context.read<CountriesModel>().submitQuery(value),
+        onChanged: (value) =>
+            context.read<CountriesModel>().onQueryChanged(value),
+        onSubmitted: (value) =>
+            context.read<CountriesModel>().submitQuery(value),
         onTapOutside: (_) => FocusScope.of(context).unfocus(),
       ),
     );

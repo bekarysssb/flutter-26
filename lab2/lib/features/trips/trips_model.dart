@@ -56,7 +56,12 @@ class TripsModel extends ChangeNotifier {
 
   Future<void> delete(String id) async {
     await _repo.delete(id);
-    _set(Loaded([for (final t in _items) if (t.id != id) t]));
+    _set(
+      Loaded([
+        for (final t in _items)
+          if (t.id != id) t,
+      ]),
+    );
   }
 
   void _set(ViewState<Trip> next) {

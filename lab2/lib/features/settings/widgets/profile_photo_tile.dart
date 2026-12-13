@@ -6,6 +6,7 @@ import 'package:provider/provider.dart';
 import '../photo_result.dart';
 import '../photo_service.dart';
 import '../settings_model.dart';
+import 'camera_blocked_dialog.dart';
 
 /// The profile photo and the camera permission flow (R31).
 class ProfilePhotoTile extends StatelessWidget {
@@ -28,33 +29,8 @@ class ProfilePhotoTile extends StatelessWidget {
         );
       case PhotoPermanentlyDenied():
         if (!context.mounted) return;
-        await _offerSettings(context, service);
+        await showCameraBlockedDialog(context, service);
     }
-  }
-
-  // permanentlyDenied → our dialog → the system settings page.
-  Future<void> _offerSettings(BuildContext context, PhotoService service) async {
-    final open = await showDialog<bool>(
-      context: context,
-      builder: (context) => AlertDialog(
-        title: const Text('Camera is blocked'),
-        content: const Text(
-          'You turned the camera off for this app. You can allow it in the '
-          'system settings.',
-        ),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.pop(context, false),
-            child: const Text('Not now'),
-          ),
-          FilledButton(
-            onPressed: () => Navigator.pop(context, true),
-            child: const Text('Open settings'),
-          ),
-        ],
-      ),
-    );
-    if (open == true) await service.openSystemSettings();
   }
 
   @override
