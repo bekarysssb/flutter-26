@@ -1,0 +1,25 @@
+# Flutter / Dart
+.dart_tool/
+.flutter-plugins-dependencies
+.pub-cache/
+.pub/
+/build/
+/coverage/
+.idea/
+*.iml
+.metadata.bak
+
+# Android Studio artefacts
+/android/app/debug
+/android/app/profile
+/android/app/release
+
+# Secrets and per-build artefacts — never in git (R40)
+*.jks
+*.keystore
+android/key.properties
+env/*.local.json
+releases/
+build/symbols/
+app.*.symbols
+app.*.map.json

@@ -1,0 +1,33 @@
+name: trips
+description: "Trips — a travel planner: countries from restcountries.com, your trips on a CRUD backend (Lab 2)."
+publish_to: 'none'
+
+version: 1.0.0+1
+
+environment:
+  sdk: ^3.13.2
+
+# Added with `flutter pub add` (see README → Setup), so the versions are the
+# latest compatible ones on the day you run it.
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_secure_storage: ^11.2.0
+  http: ^1.7.0
+  image_picker: ^1.2.4
+  package_info_plus: ^10.2.2
+  path_provider: ^2.1.6
+  permission_handler: ^13.1.1
+  provider: ^6.1.6
+  shared_preferences: ^2.5.6
+  url_launcher: ^6.3.3
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+  flutter_launcher_icons: ^0.14.4
+  flutter_native_splash: ^2.4.8
+
+flutter:
+  uses-material-design: true

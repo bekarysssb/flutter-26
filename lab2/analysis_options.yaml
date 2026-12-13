@@ -1,0 +1,12 @@
+# flutter_lints plus the two rules Lab 2 asks for (R37).
+analyzer:
+  exclude:
+    - build/**
+    - android/**
+    - ios/**
+include: package:flutter_lints/flutter.yaml
+
+linter:
+  rules:
+    unawaited_futures: true
+    avoid_print: true
