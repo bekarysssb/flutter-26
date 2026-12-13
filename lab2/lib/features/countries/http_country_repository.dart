@@ -7,33 +7,39 @@ import 'country_page.dart';
 import 'country_repository.dart';
 import 'regions.dart';
 
-/// restcountries.com v3.1. The list endpoints must name their fields
-/// (at most 10); the detail endpoint returns everything.
+/// REST Countries v5 (api.restcountries.com/countries/v5, Bearer API key).
+/// Every answer is `{"data": {"objects": [...], "meta": {"more": ...}}}`;
+/// the free tier gives at most 100 countries per request, so a full list
+/// is fetched page by page.
 class HttpCountryRepository implements CountryRepository {
   HttpCountryRepository(this._api, this._cache);
 
   final ApiClient _api;
   final JsonCache _cache;
 
-  static const _listFields = 'name,cca3,flags,region,subregion,capital,population';
+  static const _base = '/countries/v5';
+  static const _pageSize = 100;
+  static const _maxPages = 5; // 250 countries need 3; never loop forever
+
+  // Only what the list shows: smaller answers, faster on mobile data.
+  static const _listFields =
+      'names.common,names.official,codes.alpha_3,flag.url_png,'
+      'flag.description,region,subregion,capitals,population';
 
   @override
   Future<CountryPage> search({
     String query = '',
     String region = Regions.all,
   }) async {
-    final q = query.trim().replaceAll('/', '');
-    if (q.isNotEmpty) return _searchByName(q, region);
+    final q = query.trim();
+    if (q.isNotEmpty) return _search(q, region);
 
-    final key = 'countries_${region.toLowerCase()}';
-    final path = region == Regions.all
-        ? '/v3.1/all'
-        : '/v3.1/region/${region.toLowerCase()}';
+    final key = 'countries_v5_${region.toLowerCase()}';
     try {
-      final json = await _api.get(path, query: {'fields': _listFields});
-      final countries = _parseList(json);
+      final objects = await _allPages(region: region);
+      final countries = _parseList(objects);
       // Only a list that parsed is worth caching.
-      await _cache.write(key, json ?? const <Object>[]);
+      await _cache.write(key, objects);
       return CountryPage(countries);
     } on NoConnectionException {
       final cached = await _cache.read(key);
@@ -42,30 +48,51 @@ class HttpCountryRepository implements CountryRepository {
     }
   }
 
-  // The API searches by name; the region is then applied to that short
-  // result, so we never download the whole list to filter it (R22).
-  Future<CountryPage> _searchByName(String q, String region) async {
+  // The API's own free-text search (R22): `q` spans common, official, native
+  // and alternate names; the region filter goes in the same request.
+  Future<CountryPage> _search(String q, String region) async {
     try {
-      final json = await _api.get(
-        '/v3.1/name/$q',
-        query: {'fields': _listFields},
-      );
-      final found = _parseList(json);
-      return CountryPage([
-        for (final c in found)
-          if (region == Regions.all || c.region == region) c,
-      ]);
+      final (objects, _) = await _page(region: region, q: q, offset: 0);
+      return CountryPage(_parseList(objects));
     } on NotFoundException {
-      // restcountries answers 404 when nothing matches: that is "empty".
-      return const CountryPage([]);
+      return const CountryPage([]); // "nothing matches" is empty, not an error
     }
+  }
+
+  Future<List<dynamic>> _allPages({required String region}) async {
+    final all = <dynamic>[];
+    for (var page = 0; page < _maxPages; page++) {
+      final (objects, more) = await _page(region: region, offset: all.length);
+      all.addAll(objects);
+      if (!more || objects.isEmpty) break;
+    }
+    return all;
+  }
+
+  Future<(List<dynamic>, bool)> _page({
+    required String region,
+    required int offset,
+    String? q,
+  }) async {
+    final json = await _api.get(
+      _base,
+      query: {
+        'limit': '$_pageSize',
+        'offset': '$offset',
+        'response_fields': _listFields,
+        'region': ?(region == Regions.all ? null : region),
+        'q': ?q,
+      },
+    );
+    return _unwrap(json, 'countries');
   }
 
   @override
   Future<Country> byCode(String code) async {
-    final json = await _api.get('/v3.1/alpha/$code');
-    // v3.1 answers with a list of one.
-    final item = json is List && json.isNotEmpty ? json.first : json;
+    final json = await _api.get('$_base/codes.alpha_3/$code');
+    final (objects, _) = _unwrap(json, 'country $code');
+    if (objects.isEmpty) throw NotFoundException('country $code');
+    final item = objects.first;
     if (item is! Map<String, dynamic>) {
       throw BadResponseException('country $code: expected an object');
     }
@@ -74,6 +101,18 @@ class HttpCountryRepository implements CountryRepository {
     } on FieldError catch (e) {
       throw BadResponseException('country $code: $e');
     }
+  }
+
+  /// `{"data": {"objects": [...], "meta": {"more": true}}}` → (objects, more).
+  (List<dynamic>, bool) _unwrap(Object? json, String resource) {
+    final data = json is Map<String, dynamic> ? json['data'] : null;
+    final objects = data is Map<String, dynamic> ? data['objects'] : null;
+    if (data is! Map<String, dynamic> || objects is! List) {
+      throw BadResponseException('$resource: no "data.objects" in the answer');
+    }
+    final meta = data['meta'];
+    final more = meta is Map<String, dynamic> && meta['more'] == true;
+    return (objects, more);
   }
 
   List<Country> _parseList(Object? json) {
@@ -91,7 +130,8 @@ class HttpCountryRepository implements CountryRepository {
         throw BadResponseException('country: $e');
       }
     }
-    // A new list we own, so sorting it mutates nothing shared.
+    // The API already sorts by names.common; sort again so the cache and the
+    // fake behave the same. A new list we own: nothing shared is mutated.
     countries.sort((a, b) => a.name.common.compareTo(b.name.common));
     return countries;
   }

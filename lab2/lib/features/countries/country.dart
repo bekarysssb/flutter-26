@@ -3,9 +3,9 @@ import '../../core/json/json_fields.dart';
 import 'country_name.dart';
 import 'currency.dart';
 
-/// A country from restcountries.com v3.1 (the catalogue). Immutable (R13);
-/// list requests ask only for some fields, so the detail-only fields are
-/// nullable or empty (R14).
+/// A country from REST Countries v5 (the catalogue). Immutable (R13). List
+/// requests ask only for some fields, so the detail-only ones are nullable
+/// or empty (R14).
 class Country {
   const Country({
     required this.code,
@@ -20,67 +20,81 @@ class Country {
     this.currencies = const [],
     this.languages = const {},
     this.mapsUrl,
+    this.wikipediaUrl,
   });
 
   factory Country.fromJson(Map<String, dynamic> json) {
-    final flags = json.optional<Map<String, dynamic>>('flags') ?? const {};
-    final capitals = json.optional<List<dynamic>>('capital') ?? const [];
-    final currencies =
-        json.optional<Map<String, dynamic>>('currencies') ?? const {};
-    final languages =
-        json.optional<Map<String, dynamic>>('languages') ?? const {};
-    final maps = json.optional<Map<String, dynamic>>('maps');
+    final codes = json.field<Map<String, dynamic>>('codes');
+    final flag = json.optional<Map<String, dynamic>>('flag') ?? const {};
+    final area = json.optional<Map<String, dynamic>>('area');
+    final links = json.optional<Map<String, dynamic>>('links') ?? const {};
 
     return Country(
-      code: json.field<String>('cca3'),
-      name: CountryName.fromJson(json.field<Map<String, dynamic>>('name')),
-      flagUrl: flags.optional<String>('png') ?? '',
-      flagAlt: flags.optional<String>('alt'),
+      code: codes.field<String>('alpha_3'),
+      name: CountryName.fromJson(json.field<Map<String, dynamic>>('names')),
+      flagUrl: flag.optional<String>('url_png') ?? '',
+      flagAlt: flag.optional<String>('description'),
       region: json.field<String>('region'),
       subregion: json.optional<String>('subregion'),
-      capital: capitals.isEmpty ? null : '${capitals.first}',
-      // A JSON number may arrive as 19000000 or 1.9e7: read num, convert.
+      capital: _firstCapital(json.optional<List<dynamic>>('capitals')),
+      // A JSON number may arrive as 41798407 or 4.18e7: read num, convert.
       population: json.field<num>('population').toInt(),
-      area: json.optional<num>('area')?.toDouble(),
-      currencies: _currencies(currencies),
+      area: area?.optional<num>('kilometers')?.toDouble(),
+      currencies: [
+        for (final item in _objects(json, 'currencies')) Currency.fromJson(item),
+      ],
       languages: {
-        for (final entry in languages.entries) entry.key: '${entry.value}',
+        for (final item in _objects(json, 'languages'))
+          item.field<String>('iso639_3'): item.field<String>('name'),
       },
-      mapsUrl: maps?.optional<String>('googleMaps'),
+      mapsUrl: links.optional<String>('google_maps'),
+      wikipediaUrl: links.optional<String>('wikipedia'),
     );
   }
 
-  // "currencies": {"KZT": {"name": ..., "symbol": ...}} — a map of nested
-  // objects, each parsed by Currency.fromJson.
-  static List<Currency> _currencies(Map<String, dynamic> json) {
-    final result = <Currency>[];
-    for (final entry in json.entries) {
-      final value = entry.value;
-      if (value is! Map<String, dynamic>) {
-        throw FieldError('currencies.${entry.key}', Map, value);
-      }
-      result.add(Currency.fromJson(entry.key, value));
+  /// `"capitals": [{"name": "Astana", "coordinates": {...}}]` → "Astana".
+  static String? _firstCapital(List<dynamic>? capitals) {
+    if (capitals == null || capitals.isEmpty) return null;
+    final first = capitals.first;
+    if (first is! Map<String, dynamic>) {
+      throw FieldError('capitals', Map, first);
+    }
+    return first.field<String>('name');
+  }
+
+  /// An optional array of nested objects; each item must be an object.
+  static List<Map<String, dynamic>> _objects(
+    Map<String, dynamic> json,
+    String key,
+  ) {
+    final result = <Map<String, dynamic>>[];
+    for (final item in json.optional<List<dynamic>>(key) ?? const []) {
+      if (item is! Map<String, dynamic>) throw FieldError(key, Map, item);
+      result.add(item);
     }
     return result;
   }
 
-  /// cca3, e.g. KAZ — the id used by /v3.1/alpha/{code}.
+  /// alpha-3, e.g. KAZ — the id of /countries/v5/codes.alpha_3/{code}.
   final String code;
   final CountryName name;
   final String flagUrl;
+
+  /// The API's text description of the flag: the image's semantic label.
   final String? flagAlt;
   final String region;
   final String? subregion;
   final String? capital;
   final int population;
 
-  /// km²; only in the detail response.
+  /// km².
   final double? area;
   final List<Currency> currencies;
 
-  /// ISO 639 code → language name.
+  /// ISO 639-3 code → English language name.
   final Map<String, String> languages;
   final String? mapsUrl;
+  final String? wikipediaUrl;
 
   /// Derived values live in the model, not in build (R16).
   String get populationLabel {
@@ -98,18 +112,23 @@ class Country {
     return population / a;
   }
 
+  /// The same shape fromJson reads, so the offline cache round-trips.
   Map<String, dynamic> toJson() => {
-    'cca3': code,
-    'name': name.toJson(),
-    'flags': {'png': flagUrl, if (flagAlt != null) 'alt': flagAlt},
+    'codes': {'alpha_3': code},
+    'names': name.toJson(),
+    'flag': {'url_png': flagUrl, 'description': ?flagAlt},
     'region': region,
-    if (subregion != null) 'subregion': subregion,
-    'capital': [if (capital != null) capital],
+    'subregion': ?subregion,
+    'capitals': [
+      if (capital != null) {'name': capital},
+    ],
     'population': population,
-    if (area != null) 'area': area,
-    'currencies': {for (final c in currencies) c.code: c.toJson()},
-    'languages': languages,
-    if (mapsUrl != null) 'maps': {'googleMaps': mapsUrl},
+    if (area != null) 'area': {'kilometers': area},
+    'currencies': [for (final c in currencies) c.toJson()],
+    'languages': [
+      for (final e in languages.entries) {'iso639_3': e.key, 'name': e.value},
+    ],
+    'links': {'google_maps': ?mapsUrl, 'wikipedia': ?wikipediaUrl},
   };
 
   Country copyWith({
@@ -125,6 +144,7 @@ class Country {
     List<Currency>? currencies,
     Map<String, String>? languages,
     String? mapsUrl,
+    String? wikipediaUrl,
   }) => Country(
     code: code ?? this.code,
     name: name ?? this.name,
@@ -138,5 +158,6 @@ class Country {
     currencies: currencies ?? this.currencies,
     languages: languages ?? this.languages,
     mapsUrl: mapsUrl ?? this.mapsUrl,
+    wikipediaUrl: wikipediaUrl ?? this.wikipediaUrl,
   );
 }

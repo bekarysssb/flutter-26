@@ -81,4 +81,24 @@ void main() {
     await api.get('/trips');
     expect(auth, 'Bearer abc');
   });
+
+  test('a fixed API key is sent as Bearer; an empty key is not sent', () async {
+    final seen = <String?>[];
+    http.Response ok(http.Request r) {
+      seen.add(r.headers['Authorization']);
+      return http.Response('[]', 200);
+    }
+
+    await ApiClient(
+      MockClient((r) async => ok(r)),
+      host: 'api.restcountries.com',
+      apiKey: 'rc_test',
+    ).get('/countries/v5');
+    await ApiClient(
+      MockClient((r) async => ok(r)),
+      host: 'api.restcountries.com',
+      apiKey: '',
+    ).get('/countries/v5');
+    expect(seen, ['Bearer rc_test', null]);
+  });
 }

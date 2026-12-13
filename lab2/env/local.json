@@ -1,7 +1,7 @@
 {
   "ENV": "local",
-  "CATALOGUE_HOST": "restcountries.com",
-  "COLLECTION_HOST": "PUT-YOUR-ID.mockapi.io",
-  "COLLECTION_BASE": "/api/v1",
+  "CATALOGUE_HOST": "api.restcountries.com",
+  "COLLECTION_HOST": "6b1e21617933f61bef1bd85b.mockapi.io",
+  "COLLECTION_BASE": "/api/trips",
   "AUTH_HOST": "dummyjson.com"
 }

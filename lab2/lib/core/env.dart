@@ -9,11 +9,15 @@ abstract final class Env {
   /// true → every repository is a Fake…; the app needs no network at all.
   static const useFakes = bool.fromEnvironment('USE_FAKES');
 
-  /// Public read-only catalogue API.
+  /// Read-only catalogue API: REST Countries v5.
   static const catalogueHost = String.fromEnvironment(
     'CATALOGUE_HOST',
-    defaultValue: 'restcountries.com',
+    defaultValue: 'api.restcountries.com',
   );
+
+  /// REST Countries API key. Lives only in env/keys.local.json, which is
+  /// gitignored (R40): never in a committed file.
+  static const catalogueKey = String.fromEnvironment('CATALOGUE_KEY');
 
   /// CRUD backend for trips, e.g. 6650a1b2c3d4e5f6a7b8c9d0.mockapi.io
   static const collectionHost = String.fromEnvironment(

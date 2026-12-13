@@ -1,94 +1,259 @@
-/// Six countries in the exact JSON shape of restcountries.com v3.1, so the
-/// fake goes through the same Country.fromJson as the real API.
+/// Six countries in the exact JSON shape of REST Countries v5
+/// (`data.objects[]`), so the fake goes through the same Country.fromJson
+/// as the real API.
 const fakeCountriesJson = <Map<String, dynamic>>[
   {
-    'cca3': 'AUS',
-    'name': {'common': 'Australia', 'official': 'Commonwealth of Australia'},
-    'flags': {'png': 'https://flagcdn.com/w320/au.png', 'alt': 'Flag of Australia'},
+    'names': {
+      'common': 'Australia',
+      'official': 'Commonwealth of Australia',
+    },
+    'codes': {
+      'alpha_3': 'AUS',
+    },
+    'flag': {
+      'url_png': 'https://flagcdn.com/w320/au.png',
+      'description': 'Flag of Australia',
+    },
     'region': 'Oceania',
     'subregion': 'Australia and New Zealand',
-    'capital': ['Canberra'],
+    'capitals': [
+      {
+        'name': 'Canberra',
+      },
+    ],
     'population': 25687041,
-    'area': 7692024.0,
-    'currencies': {
-      'AUD': {'name': 'Australian dollar', 'symbol': r'$'},
+    'area': {
+      'kilometers': 7692024.0,
     },
-    'languages': {'eng': 'English'},
-    'maps': {'googleMaps': 'https://goo.gl/maps/DcjaDa7UbhnZTndH6'},
+    'currencies': [
+      {
+        'code': 'AUD',
+        'name': 'Australian dollar',
+        'symbol': '\$',
+      },
+    ],
+    'languages': [
+      {
+        'iso639_3': 'eng',
+        'name': 'English',
+      },
+    ],
+    'links': {
+      'google_maps': 'https://goo.gl/maps/DcjaDa7UbhnZTndH6',
+      'wikipedia': 'https://en.wikipedia.org/wiki/Australia',
+    },
   },
   {
-    'cca3': 'BRA',
-    'name': {'common': 'Brazil', 'official': 'Federative Republic of Brazil'},
-    'flags': {'png': 'https://flagcdn.com/w320/br.png', 'alt': 'Flag of Brazil'},
+    'names': {
+      'common': 'Brazil',
+      'official': 'Federative Republic of Brazil',
+    },
+    'codes': {
+      'alpha_3': 'BRA',
+    },
+    'flag': {
+      'url_png': 'https://flagcdn.com/w320/br.png',
+      'description': 'Flag of Brazil',
+    },
     'region': 'Americas',
     'subregion': 'South America',
-    'capital': ['Brasília'],
+    'capitals': [
+      {
+        'name': 'Brasília',
+      },
+    ],
     'population': 212559409,
-    'area': 8515767.0,
-    'currencies': {
-      'BRL': {'name': 'Brazilian real', 'symbol': r'R$'},
+    'area': {
+      'kilometers': 8515767.0,
     },
-    'languages': {'por': 'Portuguese'},
-    'maps': {'googleMaps': 'https://goo.gl/maps/waCKk21HeeqFzkNC9'},
+    'currencies': [
+      {
+        'code': 'BRL',
+        'name': 'Brazilian real',
+        'symbol': 'R\$',
+      },
+    ],
+    'languages': [
+      {
+        'iso639_3': 'por',
+        'name': 'Portuguese',
+      },
+    ],
+    'links': {
+      'google_maps': 'https://goo.gl/maps/waCKk21HeeqFzkNC9',
+      'wikipedia': 'https://en.wikipedia.org/wiki/Brazil',
+    },
   },
   {
-    'cca3': 'FRA',
-    'name': {'common': 'France', 'official': 'French Republic'},
-    'flags': {'png': 'https://flagcdn.com/w320/fr.png', 'alt': 'Flag of France'},
+    'names': {
+      'common': 'France',
+      'official': 'French Republic',
+    },
+    'codes': {
+      'alpha_3': 'FRA',
+    },
+    'flag': {
+      'url_png': 'https://flagcdn.com/w320/fr.png',
+      'description': 'Flag of France',
+    },
     'region': 'Europe',
     'subregion': 'Western Europe',
-    'capital': ['Paris'],
+    'capitals': [
+      {
+        'name': 'Paris',
+      },
+    ],
     'population': 67391582,
-    'area': 551695.0,
-    'currencies': {
-      'EUR': {'name': 'Euro', 'symbol': '€'},
+    'area': {
+      'kilometers': 551695.0,
     },
-    'languages': {'fra': 'French'},
-    'maps': {'googleMaps': 'https://goo.gl/maps/g7QxxSFsWyTPKuzd7'},
+    'currencies': [
+      {
+        'code': 'EUR',
+        'name': 'Euro',
+        'symbol': '€',
+      },
+    ],
+    'languages': [
+      {
+        'iso639_3': 'fra',
+        'name': 'French',
+      },
+    ],
+    'links': {
+      'google_maps': 'https://goo.gl/maps/g7QxxSFsWyTPKuzd7',
+      'wikipedia': 'https://en.wikipedia.org/wiki/France',
+    },
   },
   {
-    'cca3': 'JPN',
-    'name': {'common': 'Japan', 'official': 'Japan'},
-    'flags': {'png': 'https://flagcdn.com/w320/jp.png', 'alt': 'Flag of Japan'},
+    'names': {
+      'common': 'Japan',
+      'official': 'Japan',
+    },
+    'codes': {
+      'alpha_3': 'JPN',
+    },
+    'flag': {
+      'url_png': 'https://flagcdn.com/w320/jp.png',
+      'description': 'Flag of Japan',
+    },
     'region': 'Asia',
     'subregion': 'Eastern Asia',
-    'capital': ['Tokyo'],
+    'capitals': [
+      {
+        'name': 'Tokyo',
+      },
+    ],
     'population': 125836021,
-    'area': 377930.0,
-    'currencies': {
-      'JPY': {'name': 'Japanese yen', 'symbol': '¥'},
+    'area': {
+      'kilometers': 377930.0,
     },
-    'languages': {'jpn': 'Japanese'},
-    'maps': {'googleMaps': 'https://goo.gl/maps/NGTLSCSrA8bMrvnX9'},
+    'currencies': [
+      {
+        'code': 'JPY',
+        'name': 'Japanese yen',
+        'symbol': '¥',
+      },
+    ],
+    'languages': [
+      {
+        'iso639_3': 'jpn',
+        'name': 'Japanese',
+      },
+    ],
+    'links': {
+      'google_maps': 'https://goo.gl/maps/NGTLSCSrA8bMrvnX9',
+      'wikipedia': 'https://en.wikipedia.org/wiki/Japan',
+    },
   },
   {
-    'cca3': 'KAZ',
-    'name': {'common': 'Kazakhstan', 'official': 'Republic of Kazakhstan'},
-    'flags': {'png': 'https://flagcdn.com/w320/kz.png', 'alt': 'Flag of Kazakhstan'},
+    'names': {
+      'common': 'Kazakhstan',
+      'official': 'Republic of Kazakhstan',
+    },
+    'codes': {
+      'alpha_3': 'KAZ',
+    },
+    'flag': {
+      'url_png': 'https://flagcdn.com/w320/kz.png',
+      'description': 'Flag of Kazakhstan',
+    },
     'region': 'Asia',
     'subregion': 'Central Asia',
-    'capital': ['Astana'],
+    'capitals': [
+      {
+        'name': 'Astana',
+      },
+    ],
     'population': 18754440,
-    'area': 2724900.0,
-    'currencies': {
-      'KZT': {'name': 'Kazakhstani tenge', 'symbol': '₸'},
+    'area': {
+      'kilometers': 2724900.0,
     },
-    'languages': {'kaz': 'Kazakh', 'rus': 'Russian'},
-    'maps': {'googleMaps': 'https://goo.gl/maps/8VohJGu7ShuzZYyeA'},
+    'currencies': [
+      {
+        'code': 'KZT',
+        'name': 'Kazakhstani tenge',
+        'symbol': '₸',
+      },
+    ],
+    'languages': [
+      {
+        'iso639_3': 'kaz',
+        'name': 'Kazakh',
+      },
+      {
+        'iso639_3': 'rus',
+        'name': 'Russian',
+      },
+    ],
+    'links': {
+      'google_maps': 'https://goo.gl/maps/8VohJGu7ShuzZYyeA',
+      'wikipedia': 'https://en.wikipedia.org/wiki/Kazakhstan',
+    },
   },
   {
-    'cca3': 'KEN',
-    'name': {'common': 'Kenya', 'official': 'Republic of Kenya'},
-    'flags': {'png': 'https://flagcdn.com/w320/ke.png', 'alt': 'Flag of Kenya'},
+    'names': {
+      'common': 'Kenya',
+      'official': 'Republic of Kenya',
+    },
+    'codes': {
+      'alpha_3': 'KEN',
+    },
+    'flag': {
+      'url_png': 'https://flagcdn.com/w320/ke.png',
+      'description': 'Flag of Kenya',
+    },
     'region': 'Africa',
     'subregion': 'Eastern Africa',
-    'capital': ['Nairobi'],
+    'capitals': [
+      {
+        'name': 'Nairobi',
+      },
+    ],
     'population': 53771300,
-    'area': 580367.0,
-    'currencies': {
-      'KES': {'name': 'Kenyan shilling', 'symbol': 'Sh'},
+    'area': {
+      'kilometers': 580367.0,
     },
-    'languages': {'eng': 'English', 'swa': 'Swahili'},
-    'maps': {'googleMaps': 'https://goo.gl/maps/Ni9M7wcCxf8bJHLX8'},
+    'currencies': [
+      {
+        'code': 'KES',
+        'name': 'Kenyan shilling',
+        'symbol': 'Sh',
+      },
+    ],
+    'languages': [
+      {
+        'iso639_3': 'eng',
+        'name': 'English',
+      },
+      {
+        'iso639_3': 'swa',
+        'name': 'Swahili',
+      },
+    ],
+    'links': {
+      'google_maps': 'https://goo.gl/maps/Ni9M7wcCxf8bJHLX8',
+      'wikipedia': 'https://en.wikipedia.org/wiki/Kenya',
+    },
   },
 ];

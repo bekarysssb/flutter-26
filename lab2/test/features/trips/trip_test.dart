@@ -45,6 +45,12 @@ void main() {
     expect(trip.toCreateJson().containsKey('id'), isFalse);
   });
 
+  test('a rating outside 1–5 from the server becomes "no rating"', () {
+    expect(Trip.fromJson({...tripJson(), 'rating': 39}).rating, isNull);
+    expect(Trip.fromJson({...tripJson(), 'rating': 0}).rating, isNull);
+    expect(Trip.fromJson({...tripJson(), 'rating': 5}).rating, 5);
+  });
+
   test('nights and daysUntil are derived in the model', () {
     final trip = Trip.fromJson(tripJson());
     expect(trip.nights, 9);

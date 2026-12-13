@@ -18,19 +18,27 @@ class ApiClient {
     this._client, {
     required this.host,
     this.store,
+    this.apiKey,
     this.timeout = const Duration(seconds: 10),
   });
 
   /// The app's client: a real http.Client. Tests pass a MockClient to the
   /// main constructor instead.
-  ApiClient.standard({required String host, SecureStore? store})
-    : this(http.Client(), host: host, store: store);
+  ApiClient.standard({
+    required String host,
+    SecureStore? store,
+    String? apiKey,
+  }) : this(http.Client(), host: host, store: store, apiKey: apiKey);
 
   final http.Client _client;
   final String host;
 
   /// Where the Bearer token comes from (R9). Null for public APIs.
   final SecureStore? store;
+
+  /// A fixed key for an API that needs one (the catalogue). Sent the same
+  /// way as the user's token; an empty key is not sent.
+  final String? apiKey;
 
   /// One place to change it (defence task 3).
   final Duration timeout;
@@ -72,7 +80,8 @@ class ApiClient {
       request.headers['Content-Type'] = 'application/json';
       request.body = jsonEncode(body);
     }
-    final token = await store?.readToken();
+    final key = apiKey;
+    final token = (key != null && key.isNotEmpty) ? key : await store?.readToken();
     if (token != null) request.headers['Authorization'] = 'Bearer $token';
 
     final watch = Stopwatch()..start();

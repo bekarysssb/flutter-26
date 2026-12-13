@@ -17,8 +17,8 @@ Lab 2 done **individually** (no pair). The requirements are the same; the pair-o
 
 ## Backend
 
-- Collection: **MockAPI.io**, resource `trips`, base URL `https://<id>.mockapi.io/api/v1` (put the id into `env/local.json` and `env/prod.json`).
-- Catalogue: `https://restcountries.com/v3.1`. Login: `https://dummyjson.com/auth/login`.
+- Collection: **MockAPI.io**, resource `trips`: `https://6b1e21617933f61bef1bd85b.mockapi.io/api/trips/trips` (host and prefix in `env/local.json` / `env/prod.json`).
+- Catalogue: REST Countries v5, `https://api.restcountries.com/countries/v5` (API key in the gitignored `env/keys.local.json`). Login: `https://dummyjson.com/auth/login`.
 
 MockAPI `trips` schema: `countryCode` (string), `countryName` (string), `startDate` (string, ISO date), `endDate` (string, ISO date), `budget` (number), `status` (string: planned / booked / done), `notes` (string), `rating` (number). Remove MockAPI's default `name` / `avatar` / `createdAt` fields.
 

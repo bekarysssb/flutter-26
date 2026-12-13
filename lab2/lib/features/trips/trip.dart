@@ -26,8 +26,17 @@ class Trip {
     budget: json.field<num>('budget').toDouble(),
     status: TripStatus.fromName(json.field<String>('status')),
     notes: json.optional<String>('notes'),
-    rating: json.optional<num>('rating')?.toInt(),
+    rating: _validRating(json.optional<num>('rating')),
   );
+
+  /// Ratings are 1–5. Anything else from the server (MockAPI fills Number
+  /// fields with random values like 39) is "no rating", so the form's
+  /// dropdown never receives a value it has no item for.
+  static int? _validRating(num? value) {
+    final rating = value?.toInt();
+    if (rating == null || rating < 1 || rating > 5) return null;
+    return rating;
+  }
 
   /// Empty for a trip that the server has not created yet.
   final String id;

@@ -37,7 +37,8 @@ Future<AppDeps> _realDeps(SecureStore store, SettingsModel settings) async {
   final docs = await getApplicationDocumentsDirectory();
   return AppDeps(
     countries: HttpCountryRepository(
-      ApiClient.standard(host: Env.catalogueHost),
+      // REST Countries v5 needs its own API key (from env/keys.local.json).
+      ApiClient.standard(host: Env.catalogueHost, apiKey: Env.catalogueKey),
       FileJsonCache(docs),
     ),
     trips: HttpTripRepository(

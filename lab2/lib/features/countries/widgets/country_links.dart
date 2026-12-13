@@ -22,10 +22,14 @@ class CountryLinks extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final maps = country.mapsUrl;
-    final wiki = Uri.https(
-      'en.wikipedia.org',
-      '/wiki/${country.name.common.replaceAll(' ', '_')}',
-    );
+    // The API sends a Wikipedia link; build one only when it does not.
+    final wikiUrl = country.wikipediaUrl;
+    final wiki = wikiUrl != null
+        ? Uri.parse(wikiUrl)
+        : Uri.https(
+            'en.wikipedia.org',
+            '/wiki/${country.name.common.replaceAll(' ', '_')}',
+          );
     return Wrap(
       spacing: 8,
       runSpacing: 8,
